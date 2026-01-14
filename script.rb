@@ -12,15 +12,27 @@ class Game
     puts secret_colors
     8.times {
       HumanPlayer.get_guess
-      secret_colors.keys.each_index do |i|
-        if secret_colors.keys[i].to_s == HumanPlayer.guess[i].chomp
-          print "\u{26AB}"
-        elsif secret_colors.any? {|k,v| k.to_s == HumanPlayer.guess[i].chomp}
-          print "\u{26AA}"
+      hint = []
+      temp_colors = secret_colors.keys.map(&:to_s)
+      temp_guess = HumanPlayer.guess
+      temp_colors.each_index do |i|
+        if temp_colors[i] == temp_guess[i].chomp
+          temp_colors[i] = nil
+          temp_guess[i] = nil
+          hint << "\u{26AB}"
+        end  
+      end
+      temp_colors.each_index do |i|
+        next if temp_guess[i].nil?
+        if j = temp_colors.find_index(temp_guess[i])       
+          temp_colors[j] = nil
+          hint << "\u{26AA}"
         end
       end
-      puts ""
-      if secret_colors.keys.map(&:to_s) == HumanPlayer.guess
+
+      puts hint.join("")
+      
+      if secret_colors.keys.map(&:to_s) == HumanPlayer.guess.map(&:chomp)
         puts "you won"
         break
       end
@@ -43,7 +55,7 @@ end
 
 class HumanPlayer
   def self.get_guess
-    puts "make a guess (pick four colors, example input: red,blue,green,purple) \n available colors: red, purple, green, yellow, orange, blue"
+    puts "make a guess (pick four colors, example input: red,blue,green,purple) \navailable colors: red, purple, green, yellow, orange, blue"
     @guess = gets
   end
 
