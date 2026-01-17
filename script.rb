@@ -87,6 +87,4 @@ class HumanPlayer
   end
 end
 
-Game.play_guesser
-
-# puts "#{HumanPlayer.guess}"
+Game.play_creator
