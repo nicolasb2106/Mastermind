@@ -87,4 +87,4 @@ class HumanPlayer
   end
 end
 
-Game.play_creator
+Game.play_guesser
